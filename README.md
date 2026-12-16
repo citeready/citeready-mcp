@@ -1,5 +1,9 @@
 # CiteReady Labs MCP Server & CLI (`citeready-mcp`)
 
+[![MCP Compatible](https://img.shields.io/badge/MCP-2025--03--26-blue)](https://modelcontextprotocol.io)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](https://github.com/citeready/citeready-mcp)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./LICENSE)
+
 Zero-dependency **Model Context Protocol (MCP)** server and CLI for **Claude Desktop, Cursor, Windsurf, Cline, and n8n** — built by **[CiteReady Labs](https://citeready-cez.pages.dev)** ([Apify Storefront: `apify.com/citeready`](https://apify.com/citeready)).
 
 - **Works instantly with ZERO API key**: `citeready_quick_audit` runs a live <2-second diagnostic on any public domain (`/llms.txt`, `GPTBot`/`ClaudeBot`/`PerplexityBot` blocks, `JSON-LD` schemas, EU EAA `WCAG 2.2`, `HSTS`/`CSP`, Google `Consent Mode v2`, `SPF`/`DMARC`, Meta/Google/TikTok ad pixels, Shopify/CMS tech stack, and verified public emails).
@@ -7,14 +11,16 @@ Zero-dependency **Model Context Protocol (MCP)** server and CLI for **Claude Des
 
 ---
 
-## 1-Click Setup (Claude Desktop / Cursor / Windsurf)
+## 1-Click Setup (Claude Desktop / Cursor / Windsurf — Works Right Now via GitHub!)
+
+Paste this into your `claude_desktop_config.json` or `.cursor/mcp.json`:
 
 ```json
 {
   "mcpServers": {
     "citeready": {
       "command": "npx",
-      "args": ["-y", "citeready-mcp"],
+      "args": ["-y", "github:citeready/citeready-mcp"],
       "env": {
         "APIFY_TOKEN": "YOUR_OPTIONAL_APIFY_TOKEN"
       }
@@ -23,10 +29,10 @@ Zero-dependency **Model Context Protocol (MCP)** server and CLI for **Claude Des
 }
 ```
 
-### Direct CLI Usage (No Install Needed)
+### Direct CLI Usage (Zero Install Needed!)
 
 ```bash
-npx -y citeready-mcp --audit https://shopify.com
+npx -y github:citeready/citeready-mcp --audit https://shopify.com
 ```
 
 ---
