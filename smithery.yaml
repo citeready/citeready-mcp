@@ -1,0 +1,15 @@
+# Smithery.ai official MCP Server manifest
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      apifyToken:
+        type: string
+        description: "Optional Apify API token to unlock 20 bulk & free batch B2B Actors (leave empty to use free single-URL citeready_quick_audit with zero API key)."
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', 'citeready-mcp'],
+      env: config && config.apifyToken ? { APIFY_TOKEN: config.apifyToken } : {}
+    })

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.citeready/citeready-mcp",
+  "description": "Zero-dependency MCP server for llms.txt/GEO, WCAG 2.2, Consent Mode v2, Security Headers & B2B Leads.",
+  "version": "1.0.0",
+  "packages": [
+    {
+      "registry_name": "npm",
+      "name": "citeready-mcp",
+      "version": "1.0.0",
+      "runtime_hint": "npx",
+      "environment_variables": [
+        {
+          "name": "APIFY_TOKEN",
+          "description": "Optional Apify API token for 20 batch & bulk B2B Actors (free single-URL audit works without any token).",
+          "is_required": false,
+          "is_secret": true
+        }
+      ]
+    }
+  ]
+}

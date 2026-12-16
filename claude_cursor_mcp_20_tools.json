@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "citeready-free-4-scanners": {
+      "url": "https://mcp.apify.com/?actors=citeready/free-website-contact-email-social-tech-scanner,citeready/free-google-maps-website-email-pixel-quick-checker,citeready/free-shopify-ecommerce-tech-cro-quick-scanner,citeready/free-ai-search-llms-txt-eaa-compliance-checker",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    },
+    "citeready-pro-16-b2b-suite": {
+      "url": "https://mcp.apify.com/?actors=citeready/google-maps-website-email-pixel-agency-lead-enricher,citeready/b2b-geo-ai-search-eaa-lead-auditor,citeready/ecommerce-cro-reviews-bnpl-retention-lead-auditor,citeready/ai-shopping-product-schema-feed-auditor,citeready/b2b-tech-stack-ad-pixel-martech-lead-detector,citeready/gdpr-consent-mode-v2-cookie-cmp-lead-auditor,citeready/local-business-seo-nap-schema-booking-lead-auditor,citeready/b2b-email-spf-dmarc-dkim-bimi-deliverability-auditor,citeready/website-security-headers-csp-hsts-auditor,citeready/ssl-tls-certificate-expiry-dns-infrastructure-auditor,citeready/saas-pricing-page-tier-monetization-extractor,citeready/b2b-careers-hiring-ats-growth-signal-detector,citeready/ai-agent-a2a-mcp-openapi-endpoint-discoverer,citeready/sitemap-redirect-chain-broken-link-seo-auditor,citeready/rss-news-article-clean-markdown-extractor,citeready/podcast-youtube-rss-host-email-sponsor-extractor",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}

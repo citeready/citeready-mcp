@@ -1,0 +1,58 @@
+{
+  "name": "CiteReady Weekly B2B Agency Deficit Lead Pipeline (GEO + EAA + DMARC + Ad Pixels)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [{ "field": "weeks", "weeksInterval": 1, "triggerAtDay": [1], "triggerAtHour": 8 }]
+        }
+      },
+      "name": "Every Monday 8AM",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/citeready~b2b-geo-ai-search-eaa-lead-auditor/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "={{$env.APIFY_API_TOKEN}}" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"urls\": [\"https://example.com\"],\n  \"crawlContactPage\": true,\n  \"includeRemediationPack\": true,\n  \"onlyQualifiedDeficitLeads\": true\n}"
+      },
+      "name": "1. Audit GEO (llms.txt) + EU EAA Leads",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [500, 200]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/citeready~b2b-email-spf-dmarc-dkim-bimi-deliverability-auditor/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [{ "name": "token", "value": "={{$env.APIFY_API_TOKEN}}" }]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"domains\": [\"{{$json.domain}}\"],\n  \"onlyVulnerableLeads\": true\n}"
+      },
+      "name": "2. Enrich SPF/DMARC & MX Stack",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [760, 200]
+    }
+  ],
+  "connections": {
+    "Every Monday 8AM": {
+      "main": [[{ "node": "1. Audit GEO (llms.txt) + EU EAA Leads", "type": "main", "index": 0 }]]
+    },
+    "1. Audit GEO (llms.txt) + EU EAA Leads": {
+      "main": [[{ "node": "2. Enrich SPF/DMARC & MX Stack", "type": "main", "index": 0 }]]
+    }
+  }
+}

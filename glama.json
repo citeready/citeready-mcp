@@ -1,0 +1,6 @@
+{
+  "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "maintainers": ["citeready"],
+  "name": "CiteReady Labs MCP — AI Search (llms.txt), Security, Compliance & B2B Leads",
+  "description": "Zero-dependency MCP server with free instant website audit (llms.txt, GPTBot/ClaudeBot, WCAG 2.2, HSTS/CSP, Consent Mode v2, SPF/DMARC, Ad Pixels) + 20 bulk Apify cloud tools."
+}

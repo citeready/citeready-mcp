@@ -1,0 +1,55 @@
+{
+  "name": "citeready-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency MCP server & CLI for AI Search (llms.txt / GEO), EU EAA WCAG 2.2 accessibility, Consent Mode v2, Security Headers, SPF/DMARC, Shopify CRO & B2B Lead Enrichment (21 tools powered by CiteReady Labs & Apify).",
+  "type": "module",
+  "main": "./bin/citeready-mcp.mjs",
+  "bin": {
+    "citeready-mcp": "./bin/citeready-mcp.mjs",
+    "citeready": "./bin/citeready-mcp.mjs"
+  },
+  "files": [
+    "bin/",
+    "smithery.yaml",
+    "glama.json",
+    "server.json",
+    "claude_cursor_mcp_20_tools.json",
+    "n8n_weekly_b2b_lead_pipeline.json",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node ./bin/citeready-mcp.mjs",
+    "test": "node ./bin/citeready-mcp.mjs --print-config"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "claude-desktop",
+    "cursor",
+    "windsurf",
+    "llms-txt",
+    "geo",
+    "ai-search",
+    "wcag-2-2",
+    "eu-eaa",
+    "consent-mode-v2",
+    "security-headers",
+    "dmarc",
+    "shopify-cro",
+    "lead-generation",
+    "apify",
+    "b2b-leads"
+  ],
+  "author": "CiteReady Labs (https://citeready-cez.pages.dev)",
+  "license": "MIT",
+  "homepage": "https://citeready-cez.pages.dev/mcp/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/citeready/citeready-mcp.git"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
